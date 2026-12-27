@@ -1,26 +1,267 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Cybersecurity portfolio showcasing security analysis, cloud architecture, and hands-on technical projects.">
-<title>Cybersecurity Portfolio | Kristen Eagar</title>
-<style>
-:root{color-scheme:dark;--bg:#08111f;--panel:#101e31;--line:#263a53;--text:#ecf3ff;--muted:#a8bad0;--blue:#66a9ff;--gold:#e7bb67}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#142e4e 0%,var(--bg) 45%);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit;text-decoration:none}a:hover{color:var(--gold)}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}header{position:sticky;top:0;z-index:10;background:#08111fe8;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:1rem;font-weight:800;letter-spacing:.14em}.brand span{color:var(--gold)}.links{display:flex;flex-wrap:wrap;gap:22px;font-size:.9rem;color:var(--muted)}.hero{padding:110px 0 85px;max-width:850px}.eyebrow{color:var(--gold);font-size:.82rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}h1{font-size:clamp(2.7rem,6vw,5rem);line-height:1.12;letter-spacing:-.045em;margin:18px 0 22px}h1 span{color:var(--blue)}.lead{font-size:1.2rem;color:var(--muted);max-width:730px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-block;border:1px solid var(--line);border-radius:9px;padding:11px 18px;font-weight:700;font-size:.93rem}.btn.primary{background:var(--blue);color:#071222;border-color:var(--blue)}.btn:hover{transform:translateY(-1px)}section{padding:55px 0}h2{font-size:2rem;letter-spacing:-.03em;margin:0 0 12px}.intro{color:var(--muted);max-width:760px;margin:0 0 28px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{background:linear-gradient(145deg,#14263c,#0d192a);border:1px solid var(--line);border-radius:16px;padding:25px;display:flex;flex-direction:column;gap:12px}.card .icon{font-size:1.8rem;color:var(--gold)}h3{margin:0;font-size:1.15rem}.card p{color:var(--muted);margin:0;flex:1}.tag{font-size:.73rem;letter-spacing:.04em;color:var(--gold);font-weight:800;text-transform:uppercase}.card a{color:var(--blue);font-weight:700;font-size:.9rem}.pills{display:flex;gap:10px;flex-wrap:wrap}.pill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 12px;color:#c6d7ed;font-size:.88rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}.muted{color:var(--muted)}.note{border-left:3px solid var(--gold);padding-left:15px;color:var(--muted)}footer{margin-top:55px;border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.85rem}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;color:black;padding:10px;z-index:30}a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}@media(max-width:760px){nav{align-items:flex-start;padding:16px 0;flex-direction:column}.links{gap:14px}.hero{padding:75px 0 45px}.grid,.two{grid-template-columns:1fr}section{padding:38px 0}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kristen Eagar’s cybersecurity portfolio featuring PKI labs, AWS architecture, and a TLS investigation.">
+  <title>Cybersecurity Portfolio | Kristen Eagar</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08111f;
+      --panel: #101e31;
+      --line: #263a53;
+      --text: #ecf3ff;
+      --muted: #a8bad0;
+      --blue: #80b8ff;
+      --gold: #e7bb67;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: radial-gradient(ellipse at 85% 0%, #142e4e, var(--bg) 45%);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: var(--blue); }
+    a:hover, summary:hover { color: var(--gold); }
+    a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin-inline: auto; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #08111ff2;
+      border-bottom: 1px solid var(--line);
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      min-height: 68px;
+    }
+    nav a { text-decoration: none; }
+    .brand { color: var(--text); font-weight: 800; letter-spacing: .10em; }
+    .brand span { color: var(--gold); }
+    .nav-links, .actions, .pills { display: flex; flex-wrap: wrap; gap: 12px; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--gold); }
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus {
+      position: fixed;
+      left: 12px;
+      top: 12px;
+      z-index: 3;
+      background: var(--bg);
+      padding: 10px;
+    }
+    .hero { max-width: 760px; padding: 84px 0 44px; }
+    .category {
+      color: var(--gold);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 {
+      margin: 12px 0 18px;
+      font-size: clamp(2.6rem, 7vw, 4.7rem);
+      letter-spacing: -.055em;
+    }
+    h1 span { color: var(--blue); }
+    h2 { margin: 0 0 20px; font-size: clamp(1.6rem, 4vw, 2.15rem); }
+    h3 { margin: 8px 0; font-size: 1.15rem; }
+    p { margin: 0 0 14px; }
+    .lead { color: var(--muted); font-size: 1.14rem; }
+    .actions { margin-top: 20px; }
+    .button {
+      display: inline-block;
+      padding: 9px 15px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: var(--bg);
+    }
+    .button.primary:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+    section { padding: 34px 0; scroll-margin-top: 92px; }
+    #home, #main { scroll-margin-top: 92px; }
+    .grid, .two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    .card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(145deg, #14263c, var(--panel));
+    }
+    .card p, .muted { color: var(--muted); }
+    details { border-top: 1px solid var(--line); padding-top: 12px; }
+    details p { margin: 10px 0 0; }
+    summary { cursor: pointer; color: var(--blue); font-weight: 700; }
+    .pill {
+      padding: 5px 11px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: var(--panel);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    footer {
+      margin-top: 34px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    @media (max-width: 680px) {
+      nav { align-items: flex-start; flex-direction: column; gap: 8px; padding: 12px 0; }
+      .grid, .two { grid-template-columns: 1fr; }
+      .hero { padding-top: 50px; }
+      section, #home, #main { scroll-margin-top: 125px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#home">KRISTEN <span>EAGAR</span></a><div class="links"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav></header>
-<main id="main">
-<div class="wrap" id="home"><div class="hero"><div class="eyebrow">Cybersecurity · Security Operations · Cloud</div><h1>Security-minded.<br><span>Evidence-driven.</span></h1><p class="lead">Cybersecurity &amp; Information Assurance student at the University of South Florida, graduating December 2026. Building hands-on experience in security analysis, web application security, and AWS architecture.</p><div class="actions"><a class="btn primary" href="#projects">Explore projects</a><a class="btn" href="https://github.com/" target="_blank" rel="noopener noreferrer" data-placeholder="github">GitHub ↗</a><a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" data-placeholder="linkedin">LinkedIn ↗</a></div></div></div>
-<section class="wrap" id="projects"><div class="eyebrow">Selected work</div><h2>Projects &amp; technical work</h2><p class="intro">A growing record of architecture design, security exercises, and practical investigations. Project links will be added as documentation and sanitized evidence are published.</p><div class="grid">
-<article class="card"><div class="icon" aria-hidden="true">◇</div><div class="tag">Cloud architecture · Academic design</div><h3>University Event Registration Architecture</h3><p>AWS architecture review designed around scaling, application availability, security monitoring, and defined recovery objectives. Includes a design diagram and tradeoff analysis.</p><span class="muted">AWS · Load balancing · Auto Scaling · RDS</span><a href="https://github.com/" data-placeholder="project-aws" target="_blank" rel="noopener noreferrer">Repository coming soon ↗</a></article>
-<article class="card"><div class="icon" aria-hidden="true">⌘</div><div class="tag">Web security · Training lab</div><h3>Web Application Security Analysis</h3><p>Hands-on web application security training through the WiCyS / Just Hacking Training program. A sanitized technical write-up is being prepared.</p><span class="muted">HTTP · Burp Suite · Vulnerability analysis</span><a href="https://github.com/" data-placeholder="project-web" target="_blank" rel="noopener noreferrer">Write-up coming soon ↗</a></article>
-<article class="card"><div class="icon" aria-hidden="true">▤</div><div class="tag">Security operations · Planned lab</div><h3>SOC Detection &amp; Investigation Lab</h3><p>Planned hands-on lab to ingest endpoint events, write SPL detections, investigate alerts, and publish an evidence-based incident report.</p><span class="muted">Splunk · Windows logs · Detection engineering</span><a href="https://github.com/" data-placeholder="project-soc" target="_blank" rel="noopener noreferrer">Project in development ↗</a></article>
-</div><p class="note">Project descriptions distinguish completed coursework and training from planned independent work. Replace placeholder links only when the corresponding repositories are published.</p></section>
-<section class="wrap" id="skills"><div class="eyebrow">Technical toolkit</div><h2>Skills &amp; tools</h2><p class="intro">Technologies practiced through coursework, labs, internships, and independent learning.</p><div class="pills"><span class="pill">AWS</span><span class="pill">Linux</span><span class="pill">Python</span><span class="pill">SQL</span><span class="pill">Wireshark</span><span class="pill">Nmap</span><span class="pill">Burp Suite</span><span class="pill">Windows security logs</span><span class="pill">Active Directory fundamentals</span><span class="pill">Networking</span><span class="pill">Incident analysis</span><span class="pill">Web application security</span></div></section>
-<section class="wrap" id="experience"><div class="eyebrow">Background</div><h2>Education &amp; experience</h2><div class="two"><div><h3>University of South Florida</h3><p class="muted">B.S. Information Assurance &amp; Cybersecurity Management<br>Expected December 2026</p><h3>Hands-on security learning</h3><p class="muted">WiCyS cybersecurity challenges and web application security training; TryHackMe labs and learning paths; AWS Academy Cloud Architecting.</p></div><div><h3>IT support &amp; operations</h3><p class="muted">Practical troubleshooting, workstation and peripheral support, client communication, and technical documentation in professional environments.</p><h3>Certifications</h3><p class="muted">Currently preparing for CompTIA Security+. Earned certifications will be added here with verification links.</p></div></div></section>
-<section class="wrap" id="contact"><div class="eyebrow">Connect</div><h2>Let's talk security.</h2><p class="intro">Interested in security operations, incident response, and cloud security opportunities. Explore my technical work or connect professionally.</p><div class="actions"><a class="btn primary" href="https://github.com/" data-placeholder="github" target="_blank" rel="noopener noreferrer">View GitHub ↗</a><a class="btn" href="https://www.linkedin.com/" data-placeholder="linkedin" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a></div></section>
-</main><footer><div class="wrap">© <span id="year">2026</span> Kristen Eagar · Built with HTML &amp; CSS · No tracking scripts</div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();document.querySelectorAll('a[data-placeholder]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();alert('This link is a placeholder. Add your actual profile or repository URL before publishing.');});});</script>
-</body></html>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">KRISTEN <span>EAGAR</span></a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <div id="home" class="hero">
+      <h1>Kristen Eagar<br><span>Cybersecurity Portfolio</span></h1>
+      <p class="lead">USF graduate in Information Assurance and Cybersecurity Management with experience helping people solve technical problems. My work spans Tier 1 support, weekly internal audits of Google Docs, and contributions to a new AI department and its training materials.</p>
+      <div class="actions">
+        <a class="button primary" href="#projects">Explore projects</a>
+        <a class="button" href="https://github.com/kmeagar37">GitHub</a>
+        <a class="button" href="https://www.linkedin.com/in/kmeagar">LinkedIn</a>
+      </div>
+    </div>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="category">Independent lab · PKI and PQC</div>
+          <h3>PKI &amp; Post-Quantum Readiness Lab</h3>
+          <p>A Python inventory assessment that separates certificate renewal from post-quantum migration planning across six simulated enterprise assets.</p>
+          <details>
+            <summary>View findings and migration priorities</summary>
+            <p>An expired build-signing certificate was the immediate operational issue. The archive API went into the first migration wave because it used classical TLS key exchange and had a ten-year confidentiality requirement.</p>
+            <p>The migration plan treats TLS key establishment and certificate authentication as separate decisions. A simulated gateway with hybrid key establishment still had classical certificate signatures.</p>
+          </details>
+        </article>
+
+        <article class="card">
+          <div class="category">USF coursework · Cloud architecture</div>
+          <h3>University Event Registration on AWS</h3>
+          <p>An architecture proposal for a university registration service with an application tier across two Availability Zones and a private RDS database.</p>
+          <details>
+            <summary>View architecture and tradeoffs</summary>
+            <p>The design routes HTTPS requests through an Application Load Balancer to private EC2 instances managed by Auto Scaling. The application tier connects to private RDS MySQL.</p>
+            <p>Single-AZ RDS lowers initial cost and leaves a database availability risk. The validation plan covers peak traffic, concurrent attempts to claim the last seat, and a database restore against a four-hour recovery time objective and a 24-hour recovery point objective. These are proposed targets for an academic design.</p>
+          </details>
+        </article>
+
+        <article class="card">
+          <div class="category">Local lab · Certificate operations</div>
+          <h3>Certificate Lifecycle Lab</h3>
+          <p>A Python and OpenSSL lab that issues and renews a local HTTPS certificate, checks client trust, and rehearses rollback.</p>
+          <details>
+            <summary>View renewal and verification results</summary>
+            <p>The initial certificate fell inside a 30-day renewal window. A replacement certificate was issued with a fresh key. The client confirmed the changed serial and received HTTP 200 before and after renewal.</p>
+            <p>The lab also reproduced client rejection of an untrusted issuer and an incorrect hostname. The rollback rehearsal restored the prior valid certificate before reinstating the replacement.</p>
+          </details>
+        </article>
+
+        <article class="card">
+          <div class="category">Simulated lab · Network investigation</div>
+          <h3>Investigating a TLS Hostname Mismatch</h3>
+          <p>A simulated investigation that uses packet and client evidence to explain why a portal connection failed certificate verification.</p>
+          <details>
+            <summary>View investigation and escalation decision</summary>
+            <p>The client requested the portal hostname, while the test service presented a certificate for the staging hostname. OpenSSL reported a hostname mismatch. After correcting the lab certificate binding, the client completed a verified TLS 1.3 handshake.</p>
+            <p>The Wireshark-readable fixture contains real TLS records with simulated TCP/IP framing. The client output and certificate inspection establish the mismatch. The escalation asks the platform team to verify the listener binding and retest the service.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills &amp; tools</h2>
+      <div class="pills">
+        <span class="pill">Tier 1 technical support</span>
+        <span class="pill">Technical documentation</span>
+        <span class="pill">Cybersecurity governance</span>
+        <span class="pill">PKI &amp; TLS fundamentals</span>
+        <span class="pill">PQC fundamentals</span>
+        <span class="pill">OpenSSL</span>
+        <span class="pill">Wireshark</span>
+        <span class="pill">Splunk fundamentals</span>
+        <span class="pill">AWS</span>
+        <span class="pill">Python</span>
+        <span class="pill">SQL</span>
+        <span class="pill">Linux</span>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Education &amp; experience</h2>
+      <div class="two">
+        <div>
+          <h3>University of South Florida</h3>
+          <p class="muted">B.S. in Information Assurance &amp; Cybersecurity Management<br>December 2026 · Institutional GPA 3.78</p>
+          <h3>Training</h3>
+          <p class="muted">AWS Academy Cloud Architecting and WiCyS / Just Hacking Training. CompTIA Security+ in progress.</p>
+        </div>
+        <div>
+          <h3>A Better Way PAC</h3>
+          <p class="muted">Help Desk &amp; AI Intern · January 2026–Present<br>Tier 1 technical support, weekly internal audits of Google Docs, and contributions to AI department development and training.</p>
+          <h3>Sarasota Animal Medical Center</h3>
+          <p class="muted">Receptionist &amp; IT Support<br>Workstation, printer, and software troubleshooting alongside client communication and clinic operations.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p class="muted">Open to opportunities in cybersecurity, technology risk, IT audit, and IT support.</p>
+      <div class="actions">
+        <a class="button primary" href="https://www.linkedin.com/in/kmeagar">Connect on LinkedIn</a>
+        <a class="button" href="https://github.com/kmeagar37">View GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© 2026 Kristen Eagar</div></footer>
+</body>
+</html>
