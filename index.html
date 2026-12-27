@@ -290,7 +290,7 @@
       </div>
       <p>An expired build-signing certificate was the immediate operational issue. The archive API went into the first migration wave because it used classical TLS key exchange and had a ten-year confidentiality requirement.</p>
       <p>The migration plan treats TLS key establishment and certificate authentication as separate decisions. A simulated gateway with hybrid key establishment still had classical certificate signatures.</p>
-      <a class="button primary" href="https://github.com/kmeagar37/pki-pqc-readiness" targert="_blank">View source on GitHub ↗</a>
+      <a class="button primary" href="https://github.com/kmeagar37/pki-pqc-readiness" target="_blank">View source on GitHub ↗</a>
     </div>
   </dialog>
 
@@ -304,7 +304,7 @@
       </div>
       <p>The design routes HTTPS requests through an Application Load Balancer to private EC2 instances managed by Auto Scaling. The application tier connects to private RDS MySQL.</p>
       <p>Single-AZ RDS lowers initial cost and leaves a database availability risk. The academic proposal includes a validation plan for peak traffic, simultaneous requests for the last seat, and database restoration against a four-hour recovery time objective and a 24-hour recovery point objective.</p>
-      <a class="button primary" href="https://github.com/kmeagar37/aws-event-registration-architecture" targert="_blank">View case study on GitHub ↗</a>
+      <a class="button primary" href="https://github.com/kmeagar37/aws-event-registration-architecture" target="_blank">View case study on GitHub ↗</a>
     </div>
   </dialog>
 
@@ -318,7 +318,7 @@
       </div>
       <p>The initial certificate fell inside a 30-day renewal window. The lab issued a replacement with a fresh key. The client confirmed the changed serial and received HTTP 200 before and after renewal.</p>
       <p>The lab also reproduced client rejection of an untrusted issuer and an incorrect hostname. The rollback rehearsal restored the prior valid certificate before reinstating the replacement.</p>
-      <a class="button primary" href="https://github.com/kmeagar37/certificate-lifecycle-lab" targert="_blank">View lab on GitHub ↗</a>
+      <a class="button primary" href="https://github.com/kmeagar37/certificate-lifecycle-lab" target="_blank">View lab on GitHub ↗</a>
     </div>
   </dialog>
 
@@ -332,7 +332,7 @@
       </div>
       <p>The client requested the portal hostname, while the test service presented a certificate for the staging hostname. OpenSSL reported a hostname mismatch. After correcting the lab certificate binding, the client completed a verified TLS 1.3 handshake.</p>
       <p>The Wireshark-readable fixture contains real TLS records with simulated TCP/IP framing. The client output and certificate inspection establish the mismatch. The escalation asks the platform team to verify the listener binding and retest the service.</p>
-      <a class="button primary" href="https://github.com/kmeagar37/soc-tls-investigation" targert="_blank">View investigation on GitHub ↗</a>
+      <a class="button primary" href="https://github.com/kmeagar37/soc-tls-investigation" target="_blank">View investigation on GitHub ↗</a>
     </div>
   </dialog>
 
